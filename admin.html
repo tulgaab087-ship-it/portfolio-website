@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Админ Панел | Баттулга</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-form {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        #saveBtn {
+            flex: 2;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #deleteBtn {
+            flex: 1;
+            padding: 15px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #msg {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #555;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-form">
+        <h2>Мэдээлэл шинэчлэх</h2>
+        <label>Үндсэн мэдээлэл</label>
+        <input type="text" id="name" placeholder="Нэр" value="Баттулга">
+        <textarea id="goal" placeholder="Зорилго"></textarea>
+        <textarea id="bio" placeholder="Миний тухай"></textarea>
+        <input type="text" id="skills" placeholder="HTML, CSS, Java (Таслалаар)">
+        <input type="text" id="email" placeholder="Email">
+        <input type="text" id="phone" placeholder="Утас">
+
+        <label>Сошиал холбоосууд (URL)</label>
+        <input type="text" id="fb" placeholder="Facebook Link">
+        <input type="text" id="ig" placeholder="Instagram Link">
+        <input type="text" id="gh" placeholder="GitHub Link">
+        <input type="text" id="vc" placeholder="Vercel Link">
+
+        <div class="btn-group">
+            <button id="saveBtn">Хадгалах</button>
+            <button id="deleteBtn">Устгах</button>
+        </div>
+        <p id="msg"></p>
+        <center><a href="index.html">← Буцах</a></center>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDaGwpPhcIag0wqstEAKzgZHwEPGTNmlf8",
+            authDomain: "battulga-aa2d1.firebaseapp.com",
+            databaseURL: "https://battulga-aa2d1-default-rtdb.firebaseio.com",
+            projectId: "battulga-aa2d1",
+            storageBucket: "battulga-aa2d1.firebasestorage.app",
+            messagingSenderId: "300933769085",
+            appId: "1:300933796085:web:2f107b1734882d8ce6b5bc"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const profileRef = ref(db, 'profile');
+
+        document.getElementById("saveBtn").onclick = () => {
+            const msg = document.getElementById("msg");
+            msg.innerText = "Хадгалж байна...";
+            set(profileRef, {
+                name: document.getElementById("name").value,
+                goal: document.getElementById("goal").value,
+                bio: document.getElementById("bio").value,
+                skills: document.getElementById("skills").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                facebook: document.getElementById("fb").value,
+                instagram: document.getElementById("ig").value,
+                github: document.getElementById("gh").value,
+                vercel: document.getElementById("vc").value,
+                school: "Их Засаг Олон Улсын Их Сургууль"
+            }).then(() => { msg.innerText = "Амжилттай!"; msg.style.color = "green"; });
+        };
+
+        document.getElementById("deleteBtn").onclick = () => {
+            if (confirm("Устгах уу?")) {
+                remove(profileRef).then(() => { location.reload(); });
+            }
+        };
+    </script>
+</body>
+
+</html>

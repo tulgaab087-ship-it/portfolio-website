@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Баттулга | Портфолио</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">BATTULGA</div>
+        <ul>
+            <li><a href="#home">Эхлэл</a></li>
+            <li><a href="#about">Миний тухай</a></li>
+            <li><a href="#skills">Чадвар</a></li>
+            <li><a href="admin.html" class="admin-link">Засах</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 id="user-name">Уншиж байна...</h1>
+            <h3 id="user-profession">Мэргэжил: ПХ 3-р курс</h3>
+            <div class="goal-box">
+                <p id="user-goal">...</p>
+            </div>
+            <a href="#about" class="btn">Илүү ихийг үзэх</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="about" class="section">
+            <h2 class="section-title">Миний тухай</h2>
+            <div class="about-container">
+                <div class="about-main">
+                    <p id="user-bio">Ачаалж байна...</p>
+                </div>
+                <div class="about-details-grid">
+                    <div class="detail-card"><i class="fas fa-university"></i>
+                        <h4>Боловсрол</h4>
+                        <p id="user-school">Их Засаг ИХ Сургууль</p>
+                    </div>
+                    <div class="detail-card"><i class="fas fa-lightbulb"></i>
+                        <h4>Сонирхол</h4>
+                        <p>Web Dev, AI, DB</p>
+                    </div>
+                    <div class="detail-card"><i class="fas fa-heart"></i>
+                        <h4>Хобби</h4>
+                        <p>Волейбол, Шагайн харваа</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Техник чадварууд</h2>
+            <div id="user-skills" class="skills-grid"></div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Холбоо барих</h2>
+            <div class="contact-card">
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> <span id="user-email">...</span></p>
+                    <p><i class="fas fa-phone"></i> <span id="user-phone">...</span></p>
+                </div>
+                <div class="social-links">
+                    <a id="link-fb" href="#" target="_blank" class="social-icon fb"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a id="link-ig" href="#" target="_blank" class="social-icon ig"><i class="fab fa-instagram"></i></a>
+                    <a id="link-gh" href="#" target="_blank" class="social-icon gh"><i class="fab fa-github"></i></a>
+                    <a id="link-vc" href="#" target="_blank" class="social-icon vc"><i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDaGwpPhcIag0wqstEAKzgZHwEPGTNmlf8",
+            authDomain: "battulga-aa2d1.firebaseapp.com",
+            databaseURL: "https://battulga-aa2d1-default-rtdb.firebaseio.com",
+            projectId: "battulga-aa2d1",
+            storageBucket: "battulga-aa2d1.firebasestorage.app",
+            messagingSenderId: "300933769085",
+            appId: "1:300933796085:web:2f107b1734882d8ce6b5bc"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const skillIcons = { 'html': 'fab fa-html5', 'css': 'fab fa-css3-alt', 'java': 'fab fa-java', 'python': 'fab fa-python', 'oracle': 'fas fa-database', 'node.js': 'fab fa-node-js', 'javascript': 'fab fa-js' };
+
+        onValue(ref(db, 'profile'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                document.getElementById("user-name").innerText = `Сайн уу? Намайг ${data.name} гэдэг`;
+                document.getElementById("user-goal").innerText = data.goal;
+                document.getElementById("user-bio").innerText = data.bio;
+                document.getElementById("user-email").innerText = data.email;
+                document.getElementById("user-phone").innerText = data.phone;
+                document.getElementById("link-fb").href = data.facebook || "#";
+                document.getElementById("link-ig").href = data.instagram || "#";
+                document.getElementById("link-gh").href = data.github || "#";
+                document.getElementById("link-vc").href = data.vercel || "#";
+
+                const skillsArr = data.skills ? data.skills.split(',') : [];
+                document.getElementById("user-skills").innerHTML = skillsArr.map(s => {
+                    const name = s.trim();
+                    const icon = skillIcons[name.toLowerCase()] || 'fas fa-code';
+                    return `<div class="skill-card"><i class="${icon}"></i><span>${name}</span></div>`;
+                }).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>
